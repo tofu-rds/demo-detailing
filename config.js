@@ -8,9 +8,9 @@ window.SITE_CONFIG = {
   tagline: "Detailing automobile premium",
   heroTitle: "Votre voiture, comme au premier jour.",
   heroSubtitle:
-    "Nettoyage premium, polissage, protection céramique et covering. Un atelier indépendant, des produits professionnels, un résultat garanti.",
+    "Nettoyage premium, polissage et protection céramique. Un atelier indépendant, des produits professionnels, un résultat garanti.",
   accentColor: "#C9A24B",          // doré · alternative sportive : "#E5322D"
-  whatsappNumber: "33612345678",   // format international, sans + ni espaces
+  whatsappNumber: "33600000000",   // format international, sans + ni espaces
   instagramHandle: "atelier.vantage",
   googleRating: 4.9,
   reviewCount: 127,
@@ -47,7 +47,7 @@ window.SITE_CONFIG = {
     { id: "ceramic",  icon: "shield", label: "Protection Céramique",
       description: "Polissage léger + céramique 3 ans : hydrophobie et brillance durables.",
       basePrice: 650, durationMin: 840 },
-    { id: "leather",  icon: "seat",   label: "Pack Intérieur Cuir",
+    { id: "leather",  icon: "wheel",   label: "Pack Intérieur Cuir",
       description: "Nettoyage en profondeur, nourrissage et protection des cuirs.",
       basePrice: 140, durationMin: 180 }
   ],
@@ -57,7 +57,7 @@ window.SITE_CONFIG = {
     { id: "engine",  label: "Nettoyage compartiment moteur", price: 40, durationMin: 45 },
     { id: "optics",  label: "Rénovation des optiques",       price: 60, durationMin: 60 },
     { id: "glass",   label: "Traitement hydrophobe vitres",  price: 35, durationMin: 30 },
-    { id: "wheels",  label: "Soin jantes (décontamination + protection)", price: 50, durationMin: 60 }
+    { id: "wheels",  label: "Soin jantes", price: 50, durationMin: 60 }
   ],
 
   // --- Preuves sociales -------------------------------------------------
