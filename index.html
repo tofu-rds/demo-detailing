@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Detailing automobile</title>
+  <meta name="description" content="Centre de detailing automobile : nettoyage premium, polissage, céramique. Estimez votre devis en 30 secondes.">
+  <meta name="theme-color" content="#0f1012">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1012'/%3E%3Cpath d='M8 22 16 8l8 14' fill='none' stroke='%23C9A24B' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="wrap header__in">
+      <a href="#top" class="brand" id="brandName"></a>
+      <a href="#estimateur" class="btn btn--sm">Estimer mon devis</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <a class="rating" id="heroRating" href="#avis" aria-label="Note Google"></a>
+          <h1 id="heroTitle"></h1>
+          <p class="lead" id="heroSubtitle"></p>
+          <div class="hero__cta">
+            <a href="#estimateur" class="btn">Estimer mon devis en 30 s</a>
+            <span class="muted">Gratuit · sans engagement</span>
+          </div>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <svg viewBox="0 0 520 260" role="img" focusable="false">
+            <defs>
+              <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a2c31"/><stop offset="1" stop-color="#15161a"/>
+              </linearGradient>
+              <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/>
+                <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="carClip">
+                <path d="M40 176c0-12 6-20 20-24l62-14 52-44c8-7 18-11 30-11h98c14 0 26 5 36 13l50 40 52 10c20 4 30 12 30 28v10c0 6-4 10-10 10h-26a44 44 0 0 0-88 0H198a44 44 0 0 0-88 0H50c-6 0-10-4-10-10z"/>
+              </clipPath>
+            </defs>
+            <ellipse cx="260" cy="130" rx="250" ry="110" fill="url(#glow)"/>
+            <ellipse cx="260" cy="222" rx="200" ry="10" fill="#000" opacity=".5"/>
+            <path d="M40 176c0-12 6-20 20-24l62-14 52-44c8-7 18-11 30-11h98c14 0 26 5 36 13l50 40 52 10c20 4 30 12 30 28v10c0 6-4 10-10 10h-26a44 44 0 0 0-88 0H198a44 44 0 0 0-88 0H50c-6 0-10-4-10-10z" fill="url(#body)" stroke="var(--accent)" stroke-opacity=".5" stroke-width="1.5"/>
+            <path d="M178 96l36-30c6-5 14-8 22-8h86c8 0 16 3 22 8l32 28z" fill="#0a0b0d" opacity=".85"/>
+            <g clip-path="url(#carClip)"><rect class="sweep" x="-160" y="40" width="140" height="200" fill="url(#sweep)" transform="skewX(-20)"/></g>
+            <g fill="#0a0b0d" stroke="var(--accent)" stroke-width="2.5">
+              <circle cx="154" cy="206" r="32"/><circle cx="388" cy="206" r="32"/>
+            </g>
+            <g fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".8">
+              <circle cx="154" cy="206" r="14"/><circle cx="388" cy="206" r="14"/>
+            </g>
+            <rect x="470" y="150" width="22" height="7" rx="3" fill="var(--accent)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estimateur">
+      <div class="wrap">
+        <p class="eyebrow">Estimateur de devis</p>
+        <h2>Votre estimation en 3 étapes</h2>
+
+        <div class="est">
+          <div class="est__steps">
+            <fieldset class="step">
+              <legend><span class="num">1</span> Votre véhicule</legend>
+              <div class="cards" id="sizeCards"></div>
+            </fieldset>
+            <fieldset class="step">
+              <legend><span class="num">2</span> Prestation principale</legend>
+              <div class="cards cards--col" id="serviceCards"></div>
+            </fieldset>
+            <fieldset class="step">
+              <legend><span class="num">3</span> Options complémentaires</legend>
+              <div class="cards cards--col" id="optionCards"></div>
+            </fieldset>
+          </div>
+
+          <aside class="summary" aria-live="polite">
+            <h3>Votre estimation</h3>
+            <dl class="summary__list">
+              <div><dt>Véhicule</dt><dd id="sumSize">—</dd></div>
+              <div><dt>Prestation</dt><dd id="sumService">—</dd></div>
+              <div><dt>Options</dt><dd id="sumOptions">Aucune</dd></div>
+              <div><dt>Durée estimée</dt><dd id="sumDuration">—</dd></div>
+            </dl>
+            <div class="price">
+              <span class="price__label">Fourchette de prix</span>
+              <strong class="price__value" id="sumPrice">—</strong>
+            </div>
+            <p class="disclaimer">Estimation indicative — tarif exact confirmé après diagnostic du véhicule.</p>
+            <a class="btn btn--wa btn--block" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.500l1.600-5A8.500 8.500 0 1 1 21 11.500z"/></svg>
+              Envoyer mon estimation sur WhatsApp
+            </a>
+            <p class="hint" id="waHint">Choisissez un véhicule et une prestation pour continuer.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="avis">
+      <div class="wrap">
+        <p class="eyebrow">Ils nous font confiance</p>
+        <h2>Des résultats qui parlent</h2>
+        <div class="grid3" id="reviews"></div>
+        <div class="grid3 strengths" id="strengths"></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions fréquentes</h2>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <div>
+        <strong class="brand" id="footBrand"></strong>
+        <p class="muted" id="footAddress"></p>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul class="hours" id="footHours"></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p><a id="footIg" href="#" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <p class="wrap copy" id="copy"></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
